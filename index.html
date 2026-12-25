@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HHHuang 台灣水資源與公共工程開源工具 | Taiwan Water & Public Works Open Source</title>
+<meta name="description" content="HHHuang 台灣水資源、公共工程、災防道安開源 MIT 工具集：Rust、雙語、附 Release。Taiwan water, public works and disaster-prevention open-source MIT tools in Rust, bilingual zh-TW/EN.">
+<meta property="og:title" content="HHHuang Open Source — Taiwan Water & Public Works">
+<meta property="og:description" content="33 MIT open-source tools for Taiwan water resources, public works, disaster dispatch and road safety.">
+<meta property="og:type" content="website"><link rel="icon" href="avatar.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0b2233;color:#eaf4f8}
+header{padding:48px 20px 28px;text-align:center;background:linear-gradient(160deg,#0e3a52,#0b2233)}
+header img{width:110px;height:110px;border-radius:50%;border:3px solid #37b6c9}
+h1{margin:14px 0 6px;font-size:clamp(24px,4vw,38px)}p.sub{color:#b9d6e2;max-width:760px;margin:0 auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:18px;position:sticky;top:0;background:#0b2233ee;backdrop-filter:blur(6px);z-index:2}
+button,input{padding:9px 16px;border-radius:999px;border:1px solid #2b5a72;background:#12344a;color:#eaf4f8;font-size:15px}
+button.on{background:#37b6c9;color:#06222e;font-weight:700}input{min-width:220px}
+main{max-width:1180px;margin:0 auto;padding:10px 18px 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#102f44;border:1px solid #1e4a63;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:165px;object-fit:cover;background:#0e3a52}
+.card .b{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:18px}.repo{color:#7fc7d6;font-size:13px;word-break:break-all}
+.links{margin-top:auto;display:flex;gap:10px}.links a{color:#06222e;background:#37b6c9;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+.links a.alt{background:transparent;color:#9fd8e4;border:1px solid #2b5a72}
+footer{text-align:center;color:#8fb4c4;padding:26px}footer a{color:#9fd8e4}
+</style></head><body>
+<header><img src="avatar.png" alt="HHHuang original sponge mascot">
+<h1 data-zh="台灣水資源與公共工程開源工具" data-en="Taiwan Water & Public Works Open Source">台灣水資源與公共工程開源工具</h1>
+<p class="sub" data-zh="創作者 HHHuang｜33 個 MIT 開源專案：Rust、繁中/英文雙語、附 Release binary 與 AI Agent SKILL.md" data-en="By HHHuang — 33 MIT projects in Rust, bilingual zh-TW/EN, with release binaries and AI-agent SKILL.md">創作者 HHHuang｜33 個 MIT 開源專案：Rust、繁中/英文雙語、附 Release binary 與 AI Agent SKILL.md</p></header>
+<div class="bar">
+<button data-f="all" class="on" data-zh="全部" data-en="All">全部</button>
+<button data-f="water" data-zh="水資源" data-en="Water">水資源</button>
+<button data-f="works" data-zh="公共工程" data-en="Public Works">公共工程</button>
+<button data-f="disaster" data-zh="災防道安" data-en="Disaster & Roads">災防道安</button>
+<button data-f="other" data-zh="其他工具" data-en="Other">其他工具</button>
+<input id="q" type="search" placeholder="搜尋 / Search">
+<button id="lang">English</button></div>
+<main><div class="grid" id="grid"></div></main>
+<footer>MIT License © HHHuang · <a href="https://github.com/thorughbred78ai-svg">github.com/thorughbred78ai-svg</a></footer>
+<script>
+const P=[{"n": "taiwan-water-open-series", "zh": "水資源開放系列入口", "en": "Water Open Series Portal", "c": "water"}, {"n": "taiwan-water-data", "zh": "即時水情 API SDK", "en": "Realtime Water Data SDK", "c": "water"}, {"n": "taiwan-idf", "zh": "降雨頻率 IDF", "en": "Rainfall IDF Tool", "c": "water"}, {"n": "taiwan-water-quality", "zh": "水質指標 RPI/CTSI", "en": "Water Quality RPI/CTSI", "c": "water"}, {"n": "taiwan-1d-hydraulics", "zh": "一維水理檢核", "en": "1D Hydraulics Checker", "c": "water"}, {"n": "taiwan-outflow-check", "zh": "出流管制申請輔助", "en": "Outflow Control Assistant", "c": "water"}, {"n": "taiwan-water-use", "zh": "水權與用水統計", "en": "Water Rights & Use", "c": "water"}, {"n": "taiwan-flood-impact", "zh": "洪水影響評估引擎", "en": "Flood Impact Engine", "c": "water"}, {"n": "taiwan-groundwater", "zh": "地下水與地層下陷", "en": "Groundwater & Subsidence", "c": "water"}, {"n": "river-smart-platform", "zh": "河川智慧營運管理", "en": "River Smart Operations", "c": "water"}, {"n": "storm-sewer-analyzer", "zh": "雨水下水道水理分析", "en": "Storm Sewer Analyzer", "c": "water"}, {"n": "stormwater-design", "zh": "雨水下水道設計規範", "en": "Stormwater Design Code", "c": "water"}, {"n": "taiwan-sewer-connection", "zh": "污水接管查詢入口", "en": "Sewer Connection Portal", "c": "water"}, {"n": "Sewage-Channel-Blockage-Prediction-Platform", "zh": "污水下水道堵塞預測", "en": "Sewer Blockage Prediction", "c": "water"}, {"n": "water-ai-iso", "zh": "AI×ISO 水回收智慧管理", "en": "AI×ISO Water Reclamation", "c": "water"}, {"n": "water-reclamation-platform", "zh": "水資源回收整合平台", "en": "Water Reclamation Platform", "c": "water"}, {"n": "taoyuan-water-monitor", "zh": "桃園即時水情監測", "en": "Taoyuan Water Monitor", "c": "water"}, {"n": "taoyuan-water-service", "zh": "桃園水務便民入口", "en": "Taoyuan Water Service", "c": "water"}, {"n": "water-law-prompt", "zh": "水利法裁罰 Prompt 產生器", "en": "Water Act Prompt Generator", "c": "water"}, {"n": "taiwan-construction-network", "zh": "施工網圖 CPM 管控", "en": "Construction Network CPM", "c": "works"}, {"n": "taiwan-qc-platform", "zh": "公共工程三級品管", "en": "Three-tier QC Platform", "c": "works"}, {"n": "taiwan-valuation-payment", "zh": "公共工程估驗請款", "en": "Valuation & Payment", "c": "works"}, {"n": "construction-log", "zh": "施工日誌", "en": "Construction Log", "c": "works"}, {"n": "taoyuan-inspection-termux", "zh": "工程督導紀錄", "en": "Construction Supervision", "c": "works"}, {"n": "taiwan-seismic-design", "zh": "耐震設計與校舍評估", "en": "Seismic Design & Schools", "c": "works"}, {"n": "taoyuan-impact", "zh": "桃園災害影響評估", "en": "Taoyuan Disaster Impact", "c": "disaster"}, {"n": "taiwan-disaster-dispatch", "zh": "災害統一調度媒合", "en": "Disaster Dispatch Matching", "c": "disaster"}, {"n": "taiwan-road-safety", "zh": "道安開放平台", "en": "Road Safety Platform", "c": "disaster"}, {"n": "taoyuan-rain-survey", "zh": "豪雨災害調查", "en": "Heavy Rain Survey", "c": "disaster"}, {"n": "pumpsquad", "zh": "抽水機動隊紀錄", "en": "PumpSquad Field Records", "c": "disaster"}, {"n": "pdf-reviewer", "zh": "PDF 審查意見", "en": "PDF Reviewer", "c": "other"}, {"n": "meeting-survey", "zh": "會議調查管理", "en": "Meeting Survey", "c": "other"}, {"n": "TWSE-OpenAPI", "zh": "證交所 OpenAPI 儀表板", "en": "TWSE OpenAPI Dashboard", "c": "other"}];let lang='zh',filter='all';
+const grid=document.getElementById('grid');
+function render(){const q=document.getElementById('q').value.toLowerCase();
+grid.innerHTML=P.filter(p=>(filter=='all'||p.c==filter)&&(p.n+p.zh+p.en).toLowerCase().includes(q)).map(p=>{
+const br=p.n=='meeting-survey'?'master':'main';
+return `<article class="card"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/thorughbred78ai-svg/${p.n}/${br}/docs/screenshot.png" onerror="this.style.display='none'">
+<div class="b"><h3>${lang=='zh'?p.zh:p.en}</h3><div class="repo">${p.n}</div>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/${p.n}">GitHub</a>
+<a class="alt" href="https://github.com/thorughbred78ai-svg/${p.n}/releases">${lang=='zh'?'下載 Release':'Releases'}</a></div></div></article>`}).join('');}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x==b));render()});
+document.getElementById('q').oninput=render;
+document.getElementById('lang').onclick=e=>{lang=lang=='zh'?'en':'zh';e.target.textContent=lang=='zh'?'English':'繁體中文';
+document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[lang]);render()};
+render();
+</script></body></html>
