@@ -72,6 +72,38 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 mark{background:var(--warn-bg);color:inherit;padding:0 1px;border-radius:2px}
 @media(max-width:640px){.brand small{display:none}header{padding-top:24px}}
 </style>
+<script>/* hh-theme-v1 pre-paint: stored choice wins, else system preference */
+(function(){try{var t=localStorage.getItem("hhhuang-theme");
+if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+document.documentElement.dataset.theme=t;}catch(e){
+document.documentElement.dataset.theme=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}})();
+</script>
+<style>/* hh-theme-v1: Primer (GitHub) colour tokens + Linear type/radius/shadow.
+   Shared by geosecure / water-hub / gis-ai / Pages index / service template.
+   Canonical copy + rollout for the other 56: taiwan-shared-crates/docs/UI-THEME.md */
+:root{color-scheme:light;--bg:#f6f8fa;--canvas:#fff;--surface:#fff;--surface2:#eef1f4;--subtle:#f6f8fa;--text:#1f2328;--fg:#1f2328;--muted:#59636e;--border:#d0d7de;--accent:#0969da;--accent-bg:#ddf4ff;--ok:#1a7f37;--warn:#9a6700;--warn-bg:#fff8c5;--radius:12px;--shadow:0 1px 2px rgba(31,35,40,.06),0 8px 24px rgba(31,35,40,.06)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1117;--canvas:#0d1117;--surface:#161b22;--surface2:#1a2029;--subtle:#161b22;--text:#e6edf3;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--accent:#4493f8;--accent-bg:#0c2d6b;--ok:#3fb950;--warn:#d29922;--warn-bg:#2a2110;--shadow:none}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",system-ui,sans-serif;letter-spacing:-.011em;transition:background-color .15s ease,color .15s ease}
+header,.topbar{background:var(--surface)!important;color:var(--text)!important;border-bottom:1px solid var(--border)}
+h1,h2,h3{letter-spacing:-.02em}
+.card,.geo-card,section.panel,.stat,.searchbox{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;border-radius:var(--radius);box-shadow:var(--shadow)}
+button,select,input,textarea{background:var(--subtle)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:8px}
+button:hover,select:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+button#ask,button#report,.btn.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+#themeToggle{font-weight:600;cursor:pointer;padding:6px 12px;white-space:nowrap}
+.searchbox input{background:transparent!important;border:0!important}
+a{color:var(--accent)}
+code,pre{background:var(--subtle)!important;color:var(--text)!important;border-color:var(--border)!important;border-radius:6px}
+small,.small,.sub,.desc,.repo{color:var(--muted)!important}
+#bar,#ogcbar{background:var(--subtle)!important;color:var(--text)!important;border-color:var(--border)!important}
+.warn{background:var(--warn-bg)!important;color:var(--text)!important}
+.chip,.tag,.geo-links a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+.chip[aria-pressed="true"]{background:var(--text)!important;color:var(--bg)!important}
+.geo-badge,.mod,.badge:not(.live):not(.snapshot):not(.cannot_judge):not(.ok){background:var(--accent-bg)!important;color:var(--accent)!important}
+div[style*="background:#f6f8fa"],div[style*="background:#ecfeff"],div[style*="background:#fff7ed"],div[style*="background:#f0fdf4"],div[style*="background:#fdf2f8"]{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -83,6 +115,7 @@ mark{background:var(--warn-bg);color:inherit;padding:0 1px;border-radius:2px}
     <option value="ja">日本語</option><option value="ko">한국어</option>
     <option value="fr">Français</option><option value="de">Deutsch</option>
   </select>
+  <button id="themeToggle" type="button" aria-label="日間／夜間切換 Theme toggle">夜間 / Dark</button>
 </div></div>
 
 <header>
@@ -347,6 +380,19 @@ document.addEventListener("keydown",e=>{
   if(["all",...MODULES].includes(h.get("module")))filter=h.get("module");
   applyLang();
 })();
+</script>
+<script>/* hh-theme-v1 toggle: 日間/夜間, persisted in localStorage, follows system until user chooses */
+(function(){var KEY="hhhuang-theme",btn=document.getElementById("themeToggle");if(!btn)return;
+function render(){var dark=document.documentElement.dataset.theme==="dark";
+btn.textContent=dark?"\u2600 \u65e5\u9593 / Light":"\u263e \u591c\u9593 / Dark";
+btn.setAttribute("aria-pressed",dark?"true":"false");
+btn.title=dark?"\u5207\u63db\u70ba\u65e5\u9593\u6a21\u5f0f / Switch to light mode":"\u5207\u63db\u70ba\u591c\u9593\u6a21\u5f0f / Switch to dark mode";}
+btn.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+document.documentElement.dataset.theme=next;try{localStorage.setItem(KEY,next);}catch(e){}render();});
+try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(ev){
+var stored=null;try{stored=localStorage.getItem(KEY);}catch(e){}
+if(stored!=="light"&&stored!=="dark"){document.documentElement.dataset.theme=ev.matches?"dark":"light";render();}});}catch(e){}
+render();})();
 </script>
 </body>
 </html>
