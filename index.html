@@ -394,5 +394,18 @@ var stored=null;try{stored=localStorage.getItem(KEY);}catch(e){}
 if(stored!=="light"&&stored!=="dark"){document.documentElement.dataset.theme=ev.matches?"dark":"light";render();}});}catch(e){}
 render();})();
 </script>
+<section id="hh-ai-card" data-hh-ai="hh-ai-v1" style="max-width:1100px;margin:16px auto;padding:16px;border:1px solid var(--border,#d0d7de);border-radius:12px">
+<h2>本機 AI 狀態 / Local AI status</h2>
+<p id="hh-ai-status">cannot_judge（無法判讀，不代表安全）— 靜態入口無 AI 後端；各專案本機服務才有 /api/ai/status。Static entrance has no AI backend.</p>
+<button type="button" disabled title="cannot_judge: static entrance, no backend">啟動 Start</button>
+<button type="button" disabled title="cannot_judge: static entrance, no backend">停止 Stop</button>
+</section>
+<script>/* hh-ai-v1 static probe: failure is cannot_judge, never safe; does not touch shared Ollama */
+(function(){var el=document.getElementById("hh-ai-status");if(!el||!window.fetch)return;
+var c=new AbortController();setTimeout(function(){c.abort();},3000);
+fetch("/api/ai/status",{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json();})
+.then(function(j){el.textContent="AI: "+JSON.stringify(j).slice(0,300);})
+.catch(function(){el.textContent="cannot_judge（無法判讀，不代表安全）— 靜態入口無 AI 後端；各專案本機服務才有 /api/ai/status。";});})();
+</script>
 </body>
 </html>

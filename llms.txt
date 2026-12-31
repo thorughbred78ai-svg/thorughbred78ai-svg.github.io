@@ -1,0 +1,2 @@
+# thorughbred78ai-svg.github.io
+Public MIT project by HHHuang. See README.md, ARCHITECTURE.md, docs/SPEC-COMPLIANCE.md (hh-spec-v2). cannot_judge != safe.
