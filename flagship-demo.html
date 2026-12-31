@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HHHuang Flagship Static Demo — Taiwan Open Source</title>
+<meta name="description" content="Static hosted demo for seven Taiwan open-source Rust flagships: screenshots, synthetic samples, local run commands, six-language docs. No backend or live data.">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--text:#1f2328;--muted:#59636e;--border:#d1d9e0;--accent:#0969da}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#161b22;--text:#e6edf3;--muted:#9aa7b4;--border:#30363d;--accent:#58a6ff}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+header,main,footer{max-width:1180px;margin:auto;padding:20px}h1{font-size:clamp(28px,5vw,48px);margin:.2em 0}.lead{color:var(--muted);font-size:18px;max-width:850px}
+.notice{border:1px solid var(--border);border-left:5px solid #d29922;background:var(--surface);padding:14px;border-radius:10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select{padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:16px}input{flex:1;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}.card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#ddd}.body{padding:16px}.zh{color:var(--muted)}.badge{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:3px 8px}pre{overflow:auto;background:var(--bg);padding:12px;border-radius:8px}code{overflow-wrap:anywhere}.links{display:flex;flex-wrap:wrap;gap:8px}.links a{color:var(--accent);border:1px solid var(--border);padding:7px 10px;border-radius:8px;text-decoration:none}a:focus,input:focus,select:focus,summary:focus{outline:3px solid var(--accent);outline-offset:2px}footer{color:var(--muted)}
+</style></head><body>
+<header><p>HHHuang · Taiwan Open Source</p><h1 data-i18n="title">Flagship static demo</h1>
+<p class="lead" data-i18n="lead">Seven Rust flagships for geospatial trust, water data, local AI, government services and visitors — screenshots and synthetic samples you can inspect before installing.</p>
+<div class="notice" data-i18n="notice">Honest status: this is a static hosted demo. No backend, live data, login, booking, submission or payment is connected. Full function runs locally. cannot_judge never means safe; professional/human final judgment is required.</div>
+<div class="controls"><input id="q" type="search" aria-label="Search flagships" placeholder="Search flagships…"><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
+</header><main><section class="grid" id="grid"><article class="card" id="taiwan-geosecure" data-search="taiwan-geosecure taiwan geosecure 地理資安基礎 geospatial trust, catalog, processing, crs, streaming and evidence infrastructure.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-geosecure/main/docs/screenshot.png" alt="Taiwan GeoSecure screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan GeoSecure</h2><p class="zh">地理資安基礎</p><p>Geospatial trust, catalog, processing, CRS, streaming and evidence infrastructure.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;evidence&quot;: &quot;synthetic&quot;,
+  &quot;integrity&quot;: &quot;verified&quot;,
+  &quot;conformance_claimed&quot;: false
+}</pre></details>
+<p><code>cargo run --release # http://127.0.0.1:8937</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-geosecure">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-geosecure/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-geosecure/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-geosecure/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-geosecure/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-geosecure/blob/main/README.de.md">Deutsch</a></div>
+</div></article><article class="card" id="taiwan-water-hub" data-search="taiwan-water-hub taiwan water hub 台灣水資源整合 sixteen water categories, time series, indicators, ogc/wfs/wms and source catalog.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-water-hub/main/docs/screenshot.png" alt="Taiwan Water Hub screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan Water Hub</h2><p class="zh">台灣水資源整合</p><p>Sixteen water categories, time series, indicators, OGC/WFS/WMS and source catalog.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;counties_covered&quot;: &quot;22/22 county level&quot;,
+  &quot;points&quot;: 3414,
+  &quot;category_gaps&quot;: &quot;see by_category&quot;
+}</pre></details>
+<p><code>cargo run --release # http://127.0.0.1:8936</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-water-hub">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-water-hub/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-water-hub/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-water-hub/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-water-hub/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-water-hub/blob/main/README.de.md">Deutsch</a></div>
+</div></article><article class="card" id="taiwan-gis-ai" data-search="taiwan-gis-ai taiwan gis ai 台灣 gis ai 問答 114 taiwan gis layers with local ollama q&amp;a, summaries and reports.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-gis-ai/main/docs/screenshot.png" alt="Taiwan GIS AI screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan GIS AI</h2><p class="zh">台灣 GIS AI 問答</p><p>114 Taiwan GIS layers with local Ollama Q&A, summaries and reports.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;layers&quot;: 114,
+  &quot;model&quot;: &quot;qwen3.5:0.8b&quot;,
+  &quot;think&quot;: false,
+  &quot;unknown&quot;: &quot;cannot_judge&quot;
+}</pre></details>
+<p><code>cargo run --release # http://127.0.0.1:8931</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-gis-ai">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gis-ai/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gis-ai/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gis-ai/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gis-ai/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gis-ai/blob/main/README.de.md">Deutsch</a></div>
+</div></article><article class="card" id="taiwan-gov-data-mcp" data-search="taiwan-gov-data-mcp taiwan gov data mcp 政府開放資料 mcp 41 mcp tools for taiwan government open data, including read-only duckdb sql.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-gov-data-mcp/main/docs/screenshot.png" alt="Taiwan Gov Data MCP screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan Gov Data MCP</h2><p class="zh">政府開放資料 MCP</p><p>41 MCP tools for Taiwan government open data, including read-only DuckDB SQL.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;tools&quot;: 41,
+  &quot;transport&quot;: &quot;stdio&quot;,
+  &quot;write_tools&quot;: &quot;human confirmation&quot;
+}</pre></details>
+<p><code>cargo build --release # stdio MCP</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp/blob/main/README.de.md">Deutsch</a></div>
+</div></article><article class="card" id="taiwan-gov-application-portal" data-search="taiwan-gov-application-portal taiwan government application portal 政府申請整合平台 search applications, similar services, checklists and official .gov.tw links; no personal data collected.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-gov-application-portal/main/docs/screenshot.png" alt="Taiwan Government Application Portal screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan Government Application Portal</h2><p class="zh">政府申請整合平台</p><p>Search applications, similar services, checklists and official .gov.tw links; no personal data collected.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;categories&quot;: 16,
+  &quot;personal_data_collected&quot;: false,
+  &quot;submission&quot;: &quot;official site only&quot;
+}</pre></details>
+<p><code>cargo run --release # http://127.0.0.1:8938</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-application-portal">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-application-portal/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-application-portal/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-application-portal/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-application-portal/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-gov-application-portal/blob/main/README.de.md">Deutsch</a></div>
+</div></article><article class="card" id="taiwan-visitor-portal" data-search="taiwan-visitor-portal taiwan visitor portal 台灣旅客整合服務 transport, language, emergency, payment and visitor gis in six languages.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-visitor-portal/main/docs/screenshot.png" alt="Taiwan Visitor Portal screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan Visitor Portal</h2><p class="zh">台灣旅客整合服務</p><p>Transport, language, emergency, payment and visitor GIS in six languages.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;gis_categories&quot;: 11,
+  &quot;languages&quot;: 6,
+  &quot;live_rates&quot;: &quot;cannot_judge&quot;
+}</pre></details>
+<p><code>cargo run --release # http://127.0.0.1:8939</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-visitor-portal">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-visitor-portal/blob/main/README.de.md">Deutsch</a></div>
+</div></article><article class="card" id="taiwan-ai-knowledge-base" data-search="taiwan-ai-knowledge-base taiwan ai knowledge base 台灣 ai 知識庫 local-first rag over a folder and allowlisted urls, cited answers, no cloud path.">
+<img loading="lazy" src="https://raw.githubusercontent.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/main/docs/screenshot.png" alt="Taiwan AI Knowledge Base screenshot">
+<div class="body"><span class="badge">MIT · Rust · HHHuang</span><h2>Taiwan AI Knowledge Base</h2><p class="zh">台灣 AI 知識庫</p><p>Local-first RAG over a folder and allowlisted URLs, cited answers, no cloud path.</p>
+<details><summary data-i18n="sample">Synthetic sample output</summary><pre>{
+  &quot;retrieval&quot;: &quot;BM25 + TF-IDF&quot;,
+  &quot;model&quot;: &quot;qwen3.5:0.8b think:false&quot;,
+  &quot;unknown&quot;: &quot;cannot_judge&quot;
+}</pre></details>
+<p><code>KB_ROOT=./knowledge cargo run --release # http://127.0.0.1:8940</code></p>
+<div class="links"><a href="https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base">GitHub</a><a href="https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/DEMO.md">Demo guide</a><a href="https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/README.ja.md">日本語</a><a href="https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/README.ko.md">한국어</a><a href="https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/README.fr.md">Français</a><a href="https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/README.de.md">Deutsch</a></div>
+</div></article></section><p id="none" hidden>No matching flagship.</p></main>
+<footer>MIT © HHHuang · <a href="./">All projects</a> · Unofficial open-source tools, not government services and not certified.</footer>
+<script>
+const I={en:{title:'Flagship static demo',lead:'Seven Rust flagships for geospatial trust, water data, local AI, government services and visitors — screenshots and synthetic samples you can inspect before installing.',notice:'Honest status: this is a static hosted demo. No backend, live data, login, booking, submission or payment is connected. Full function runs locally. cannot_judge never means safe; professional/human final judgment is required.',sample:'Synthetic sample output',search:'Search flagships…'},
+zh:{title:'旗艦靜態託管 demo',lead:'七套 Rust 旗艦：地理資安、水資源、本機 AI、政府服務與旅客服務；先看截圖與合成範例，再決定安裝。',notice:'誠實狀態：這是靜態託管 demo，無後端、即時資料、登入、訂票、代送或付款。完整功能須本機執行。cannot_judge 不代表安全，須專業／人工最終判斷。',sample:'合成範例輸出',search:'搜尋旗艦…'},
+ja:{title:'旗艦静的ホスト型デモ',lead:'地理信頼、水データ、ローカルAI、政府サービス、訪問者向けのRust旗艦7件。スクリーンショットと合成サンプルを事前に確認できます。',notice:'正直な状態：静的デモです。バックエンド、ライブデータ、ログイン、予約、提出、支払いは接続されていません。完全な機能はローカル実行です。cannot_judge は安全を意味しません。',sample:'合成サンプル出力',search:'旗艦を検索…'},
+ko:{title:'플래그십 정적 호스팅 데모',lead:'지리 신뢰, 수자원, 로컬 AI, 정부 서비스, 방문자를 위한 Rust 플래그십 7개. 스크린샷과 합성 샘플을 먼저 확인하세요.',notice:'정직한 상태: 정적 데모입니다. 백엔드, 실시간 데이터, 로그인, 예약, 제출, 결제는 연결되어 있지 않습니다. 전체 기능은 로컬 실행입니다. cannot_judge는 안전하다는 뜻이 아닙니다.',sample:'합성 샘플 출력',search:'플래그십 검색…'},
+fr:{title:'Démo statique des projets phares',lead:'Sept projets Rust phares : confiance géospatiale, eau, IA locale, services publics et visiteurs. Captures et exemples synthétiques avant installation.',notice:'État honnête : démo statique. Aucun backend, donnée en direct, connexion, réservation, soumission ou paiement. Fonction complète en local. cannot_judge ne signifie pas sûr.',sample:'Sortie synthétique',search:'Rechercher…'},
+de:{title:'Statische Flaggschiff-Demo',lead:'Sieben Rust-Flaggschiffe für Geodaten-Vertrauen, Wasser, lokale KI, Behördendienste und Besucher. Screenshots und synthetische Beispiele vor der Installation.',notice:'Ehrlicher Status: statische Demo. Kein Backend, keine Live-Daten, Anmeldung, Buchung, Einreichung oder Zahlung. Volle Funktion lokal. cannot_judge bedeutet nicht sicher.',sample:'Synthetische Beispielausgabe',search:'Flaggschiffe suchen…'}};
+const q=document.querySelector('#q'),lang=document.querySelector('#lang');
+function apply(){const t=I[lang.value];document.documentElement.lang=lang.value==='zh'?'zh-Hant':lang.value;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t[e.dataset.i18n]);q.placeholder=t.search;localStorage.setItem('hh-flagship-lang',lang.value)}
+lang.value=new URLSearchParams(location.search).get('lang')||localStorage.getItem('hh-flagship-lang')||'en';if(!I[lang.value])lang.value='en';apply();lang.onchange=apply;
+q.oninput=()=>{let n=0;document.querySelectorAll('.card').forEach(c=>{const ok=c.dataset.search.includes(q.value.trim().toLowerCase());c.hidden=!ok;if(ok)n++});document.querySelector('#none').hidden=n>0};
+</script></body></html>

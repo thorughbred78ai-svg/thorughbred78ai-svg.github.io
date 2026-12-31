@@ -4,6 +4,7 @@ All notable changes to thorughbred78ai-svg.github.io are documented here.
 Format: Keep a Changelog; versioning: SemVer.
 
 ## [Unreleased]
+- Flagship strengthening: static hosted demo page (7 flagships), 59-project index incl. gov-application/visitor/knowledge-base, promotion pack draft (not posted).
 - hh-spec-v2 unified-spec migration (docs/CI/checker; no behaviour change).
 
 ## Unreleased
