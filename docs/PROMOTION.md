@@ -31,7 +31,7 @@ order, description length, and whether self-submission is allowed.
 
 ## Show HN / Reddit draft (English)
 
-Title: Show HN: 59 MIT Rust tools for Taiwan open data — local-first, cannot_judge instead of fake answers
+Title: Show HN: 77 Taiwan open-data projects (71 MIT + 5 AGPL-3.0-only zh-TW apps) — local-first Rust, cannot_judge instead of fake answers
 
 I built a suite of local-first Rust services for Taiwan open data: geospatial
 trust (hash-chained evidence), a unified water GIS, GIS + local Ollama Q&A,
@@ -46,7 +46,7 @@ Feedback welcome, especially on the GeoSecure evidence model and MCP tool design
 
 ## 社群貼文草稿（繁中）
 
-59 套台灣開放資料 MIT Rust 工具：地理資安、水資源 GIS、本機 AI 問答、
+台灣開放資料專案 77 套（MIT 71＋繁中應用 AGPL-3.0-only 5＋Profile 1，逐套授權見展示站）：地理資安、水資源 GIS、本機 AI 問答、
 政府資料 MCP、政府申請搜尋（不蒐個資）、六語旅客平台、本機 RAG 知識庫。
 原則：預設只綁 127.0.0.1、資料缺漏標 cannot_judge 絕不假裝安全、AI 輸出附證據。
 靜態 demo（截圖＋合成範例）：https://thorughbred78ai-svg.github.io/flagship-demo.html
@@ -66,3 +66,14 @@ Feedback welcome, especially on the GeoSecure evidence model and MCP tool design
 - Not official, not certified; OGC conformance is not claimed.
 - AI/model output needs professional/human final judgment.
 - Do not paste secrets or personal data into demos or issues.
+
+## S-tier internationalisation (2027-01-02, drafts only — not posted)
+
+Focus four: taiwan-gov-data-mcp (41 MCP tools, crates.io + MCP Registry),
+taiwan-geosecure (geospatial trust/evidence), taiwan-water-hub
+(16-category water GIS, OGC/WFS/WMS/STAC), taiwan-gis-ai (local Ollama
+GIS Q&A). Per-repo English drafts live in each repo's
+`docs/PROMOTION-DRAFTS.md` (gov-data-mcp: `docs/DIRECTORY-SUBMISSIONS.md`).
+Licence counts: public non-fork 77 = MIT 71 + AGPL-3.0-only 5
+(spreadsheet/email/notes/pdf/presentation zh-TW apps) + 1 unlicensed
+Profile README. Never describe the whole suite as MIT.
