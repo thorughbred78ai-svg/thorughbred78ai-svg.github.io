@@ -9,7 +9,7 @@
 
 ## 統一入口 / Unified index
 
-公開非 fork 現役 77 套（MIT 71、AGPL-3.0-only 5、無授權辨識 1 為 Profile README，2027-01-02 盤點）的 Everything 風格統一入口。首屏旗艦 9 套優先：taiwan-water-hub、taiwan-geosecure、taiwan-gov-application-portal、taiwan-visitor-portal、taiwan-ai-knowledge-base、taiwan-qc-platform、taoyuan-impact、taiwan-seismic-design、taiwan-spreadsheet-zh-tw（AGPL-3.0-only、非官方，其餘旗艦 MIT）。本頁索引 72 卡：六大模組 59（GeoSecure 基礎・水資源・防災・交通・民生・公共工程）＋繁中應用 13；另 5 套未列卡（繁中索引、共用 crates、flood-geolibre 試點、Profile README、本展示站）。繁中應用 13 套逐套標示：AGPL-3.0-only 5 套（spreadsheet、email、notes、pdf、presentation，皆 taiwan-*-zh-tw，非官方、與 Puter 無隸屬）；MIT 8 套（calendar、contacts、documents、meetings、projects、tasks、teamchat、wiki，皆 taiwan-*-zh-tw）。即時搜尋、分類目錄／標籤、本機試用入口、截圖與範例連結、離線使用說明。Primer + Linear 風格，單一 `index.html`、無 CDN。
+公開非 fork 現役 77 套（MIT OR Apache-2.0 雙授權 71、AGPL-3.0-only 5、無授權辨識 1 為 Profile README，2027-01-02 盤點）的 Everything 風格統一入口。首屏旗艦 9 套優先：taiwan-water-hub、taiwan-geosecure、taiwan-gov-application-portal、taiwan-visitor-portal、taiwan-ai-knowledge-base、taiwan-qc-platform、taoyuan-impact、taiwan-seismic-design、taiwan-spreadsheet-zh-tw（AGPL-3.0-only、非官方，其餘旗艦 MIT）。本頁索引 72 卡：六大模組 59（GeoSecure 基礎・水資源・防災・交通・民生・公共工程）＋繁中應用 13；另 5 套未列卡（繁中索引、共用 crates、flood-geolibre 試點、Profile README、本展示站）。繁中應用 13 套逐套標示：AGPL-3.0-only 5 套（spreadsheet、email、notes、pdf、presentation，皆 taiwan-*-zh-tw，非官方、與 Puter 無隸屬）；MIT OR Apache-2.0 雙授權 8 套（calendar、contacts、documents、meetings、projects、tasks、teamchat、wiki，皆 taiwan-*-zh-tw）。即時搜尋、分類目錄／標籤、本機試用入口、截圖與範例連結、離線使用說明。Primer + Linear 風格，單一 `index.html`、無 CDN。
 
 搜尋語法：關鍵字以空白分隔（AND）；`tag:gis`、`module:water`、`has:screenshot`、`has:examples`、`has:api`；按 `/` 聚焦、`Esc` 清除。
 
